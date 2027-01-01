@@ -218,7 +218,9 @@ u32 transfers_next_look(const usbhost_controller *c){
 			if(d->endpoints[i].state != usbhost_running){
 				continue;
 			}
-			if(!c->has_irq){
+			// (a keyboard only says what's pressed now, so if it's not asked often enough, a key that's pressed
+			// twice is pressed once)
+			if(!c->has_irq || (c->unsure && d->endpoints[i].type == usb_interrupt)){
 				return 10;
 			}
 			if(d->endpoints[i].ends != 0){
