@@ -1,0 +1,2 @@
+libusbhost: what drivers for the older USB controllers (uhci and ehci) have in common: finding what's plugged in, hubs,
+and talking to devmgr and to devices' drivers. Its interface is usb/host.h, in lib.
