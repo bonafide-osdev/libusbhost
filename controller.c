@@ -57,7 +57,11 @@ static void interrupts(void *param){
 // Some PCs don't send this sort of controller's interrupts to where the BIOS says that they do. Then the worker has to
 // look for what's finished
 static void look(usbhost_controller *c){
-	if(transfers_finished(c) && c->has_irq && ++c->missed == MISSED_MAX){
+	if(!transfers_finished(c) || !c->has_irq){
+		return;
+	}
+	c->unsure = true;
+	if(++c->missed == MISSED_MAX){
 		SAY("controller %u's interrupts don't come\n", (unsigned)c->number);
 		c->has_irq = false;
 		c->missed = 0;
